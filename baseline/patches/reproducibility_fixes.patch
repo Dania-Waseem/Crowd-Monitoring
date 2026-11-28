@@ -1,0 +1,109 @@
+diff -ruN SR_orig/.gitignore SR_fixed/.gitignore
+--- SR_orig/.gitignore	2026-11-28 14:16:15.378494699 +0500
++++ SR_fixed/.gitignore	1970-01-01 05:00:00.000000000 +0500
+@@ -1,24 +0,0 @@
+-/*
+-!.gitignore
+-!trainer.py
+-!train.py
+-!test.py
+-
+-!Dataset
+-Dataset/*
+-!Dataset/*.py
+-Dataset/datapath.py
+-
+-!Loss
+-Loss/*
+-!Loss/*.py
+-
+-!Model
+-Model/*
+-!Model/*.py
+-
+-!Utils
+-Utils/*
+-!Utils/*.txt
+-!Utils/*.py
+-
+diff -ruN SR_orig/Dataset/datapath.py SR_fixed/Dataset/datapath.py
+--- SR_orig/Dataset/datapath.py	1970-01-01 05:00:00.000000000 +0500
++++ SR_fixed/Dataset/datapath.py	2026-11-28 14:16:15.381134758 +0500
+@@ -0,0 +1,3 @@
++def img_folder_prefix(dataset):
++    """Root folder of a processed dataset (missing from the authors' repo: listed in their .gitignore)."""
++    return "Dataset/" + dataset.upper() + "/"
+diff -ruN SR_orig/Dataset/dataprocessor.py SR_fixed/Dataset/dataprocessor.py
+--- SR_orig/Dataset/dataprocessor.py	2026-11-28 14:16:15.378688852 +0500
++++ SR_fixed/Dataset/dataprocessor.py	2026-11-28 14:16:15.457493104 +0500
+@@ -1,10 +1,11 @@
++import os
+ import numpy as np
+ import torch
+ from PIL import Image
+ import cv2
+ from scipy.ndimage import zoom
+ from torch.nn import functional as F
+-from scipy.ndimage.filters import gaussian_filter
++from scipy.ndimage import gaussian_filter
+ 
+ 
+ class ImgTensor_dotTensor_processing():
+@@ -158,6 +159,9 @@
+     @staticmethod
+     def roi_resize(roi, ratio, order=1, bool_value=True):
+         if bool_value:
++            if os.environ.get('SR_ROI_FIX', '0') == '1':
++                # reproducibility fix: resize the mask as float and round; resizing the bool mask shrinks it
++                return zoom(np.asarray(roi, dtype=np.float64), ratio, order=order) >= 0.5
+             return zoom(roi, ratio, order=order).astype(np.bool_)
+         else:
+             return zoom(roi, ratio, order=order).astype(np.float32)
+@@ -303,7 +307,7 @@
+                 else:
+                     dots = dotted_map
+             else:
+-                dots = Data_Processing.dot_map_with_roi(dotted_map, roi.astype(np.bool8))
++                dots = Data_Processing.dot_map_with_roi(dotted_map, roi.astype(bool))
+                 roi_ = [roi,]
+ 
+             return img, dots, roi_
+@@ -610,7 +614,7 @@
+             dot_map = dot_map[:, :2].astype(np.int_)
+             dot_map[:, 0] = np.clip(dot_map[:, 0], 0, roi.shape[1] - 1)
+             dot_map[:, 1] = np.clip(dot_map[:, 1], 0, roi.shape[0] - 1)
+-            dot_map = dot_map[roi[dot_map[:, 1], dot_map[:, 0]].astype(np.bool8)]
++            dot_map = dot_map[roi[dot_map[:, 1], dot_map[:, 0]].astype(bool)]
+         return dot_map
+ 
+     class DM_with_Roi_for_Test():
+diff -ruN SR_orig/Dataset/preprocessor.py SR_fixed/Dataset/preprocessor.py
+--- SR_orig/Dataset/preprocessor.py	2026-11-28 14:16:15.378711742 +0500
++++ SR_fixed/Dataset/preprocessor.py	2026-11-28 14:16:15.455375509 +0500
+@@ -171,7 +171,7 @@
+                     np.save(join(gt_points_folder,no+'.npy'),gt_points)
+ 
+                     roi = loadmat(join(root,'vidf-cvpr/vidf1_33_roi_mainwalkway.mat'))
+-                    roi = roi['roi'][0][0][2].astype(np.bool)
++                    roi = roi['roi'][0][0][2].astype(bool)
+                     np.save(join(roi_folder,no+'.npy'),roi)
+                     
+ class Prep_Venice:
+@@ -211,7 +211,7 @@
+                 no = name.split('.')[0]
+             gt_anno = loadmat(join(original_train_gt_folder,'4896_00'+str(int(int(no)*60)).zfill(4)+'.mat'))
+             gt_points = gt_anno['annotation'].astype(np.float32)
+-            roi = gt_anno['roi'].astype(np.bool)
++            roi = gt_anno['roi'].astype(bool)
+             np.save(join(gt_points_folder, no + '.npy'), gt_points)
+             np.save(join(roi_folder, no + '.npy'), roi)
+ 
+@@ -238,7 +238,7 @@
+                         shutil.copy(j,join(test_des_folder, no+'.jpg'))
+                         gt_anno = loadmat(join(original_test_gt_folder, name.split('.')[0] + '.mat'))
+                         gt_points = gt_anno['annotation'].astype(np.float32)
+-                        roi = gt_anno['roi'].astype(np.bool)
++                        roi = gt_anno['roi'].astype(bool)
+                         np.save(join(gt_points_folder, no + '.npy'), gt_points)
+                         np.save(join(roi_folder, no + '.npy'), roi)
+ 

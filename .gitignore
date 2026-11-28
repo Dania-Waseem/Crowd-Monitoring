@@ -1,0 +1,10 @@
+# datasets and weights are downloaded, not committed
+baseline/SR/Dataset/*/
+baseline/SR/Model/model_pretrain/
+*.pth
+*.tar
+*.zip
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+wandb/

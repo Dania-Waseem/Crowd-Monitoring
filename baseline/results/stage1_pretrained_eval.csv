@@ -1,0 +1,5 @@
+dataset,MAE (ours),MAE (paper),MAE diff,MSE (ours),MSE (paper),MSE diff,eval time (s),environment
+MALL,1.428,1.43,-0.002,1.826,1.82,0.006,69.9,Tesla T4 | torch 2.14.1+cu130 | commit 6c5f66c
+FDST,1.270,1.27,-0.000,1.613,1.61,0.003,281.4,Tesla T4 | torch 2.14.1+cu130 | commit 6c5f66c
+UCSD,0.970,0.75,0.220,1.236,0.97,0.266,80.8,Tesla T4 | torch 2.14.1+cu130 | commit 6c5f66c
+VENICE,9.545,8.20,1.345,12.560,10.50,2.060,21.1,Tesla T4 | torch 2.14.1+cu130 | commit 6c5f66c

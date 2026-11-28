@@ -1,0 +1,9 @@
+# Tested on Google Colab (Tesla T4, Python 3.13, torch 2.14.1+cu130) with the fixes in this folder.
+torch
+torchvision
+numpy
+scipy
+opencv-python
+pillow
+pandas        # notebooks only
+wandb         # only for the authors' train.py
