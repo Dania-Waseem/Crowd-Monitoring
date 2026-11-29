@@ -1,0 +1,155 @@
+{
+  "reference_checkpoint": "vscrowd",
+  "recommended_start_checkpoint": "vscrowd",
+  "weaknesses": [
+    {
+      "id": "W1",
+      "name": "W1 dense crowds / small heads",
+      "priority": 1,
+      "tier": "primary",
+      "people_missed_moderate_pct": 52.4,
+      "people_missed_strongest_pct": 95.9,
+      "consistency": "8/8 pairs: dense third worse by > 5 points",
+      "significance": "Spearman p < 0.05 in 4/4 datasets",
+      "natural_evidence": "measured: ShanghaiTech A and UCF_CC_50 fail on clean images; error grows with count in every dataset",
+      "root_cause": "The checkpoints were trained on video datasets with sparse-to-medium crowds and fairly large heads. Predicted count grows sub-linearly with the true count (log-log slope 0.73 < 1), so the share of people missed rises with density in every dataset. Enlarging the image helps and shrinking it hurts on the dense sets, so the model misses heads that are too small for its features.",
+      "recommended_fixes": [
+        "fine-tune the vscrowd checkpoint on the ShanghaiTech A/B (+ Beijing-BRT) train splits (start from pretrained weights)",
+        "scale augmentation biased to enlarging dense images; optional test-time upscaling (x1.5) for dense scenes as an ablation"
+      ]
+    },
+    {
+      "id": "W2",
+      "name": "W2 loss of fine detail (noise, blur, low resolution, compression)",
+      "priority": 2,
+      "tier": "primary",
+      "people_missed_moderate_pct": 48.8,
+      "people_missed_strongest_pct": 84.7,
+      "consistency": "8/8 pairs in top 3",
+      "significance": "91/96 tests",
+      "natural_evidence": "partial: natural sharpness only weakly related to error (|rho| <= 0.16)",
+      "root_cause": "Noise, blur, low resolution and JPEG compression all remove the high-frequency detail that marks a head; they remove the same people image by image (highly correlated), and every one of them makes the model undercount, never overcount.",
+      "recommended_fixes": [
+        "degradation-aware training with common.train_augment (noise, blur, low-res, JPEG) during fine-tuning",
+        "ablation: test-time common.enhance([denoise]) / [sharpen] without retraining"
+      ]
+    },
+    {
+      "id": "W3",
+      "name": "W3 occlusion",
+      "priority": 3,
+      "tier": "secondary",
+      "people_missed_moderate_pct": 31.7,
+      "people_missed_strongest_pct": 48.9,
+      "consistency": "0/8 pairs in top 3",
+      "significance": "24/24 tests",
+      "natural_evidence": "indirect: dense scenes are heavily self-occluded (overlaps W1)",
+      "root_cause": "Covered regions simply lose their density mass: the model has no prior for people it cannot see. Damage grows linearly with area covered.",
+      "recommended_fixes": [
+        "random occlusion (cutout) augmentation in common.train_augment; note: points inside the occluder should be removed, not kept"
+      ]
+    },
+    {
+      "id": "W4",
+      "name": "W4 low illumination",
+      "priority": 4,
+      "tier": "minor",
+      "people_missed_moderate_pct": 16.6,
+      "people_missed_strongest_pct": 40.5,
+      "consistency": "0/8 pairs in top 3",
+      "significance": "22/24 tests",
+      "natural_evidence": "not observed: real evening footage on Beijing-BRT is not worse; only severe darkening (x0.15) hurts",
+      "root_cause": "Mild darkening (x0.5, x0.3) barely matters and real evening footage on Beijing-BRT is not worse; only very dark images (x0.15) fail, because contrast between heads and background collapses.",
+      "recommended_fixes": [
+        "brightness augmentation in common.train_augment; optional common.auto_gamma only for images with mean brightness below a threshold"
+      ]
+    },
+    {
+      "id": "W5",
+      "name": "W5 zoomed-out view (smaller scale)",
+      "priority": 5,
+      "tier": "minor",
+      "people_missed_moderate_pct": 14.2,
+      "people_missed_strongest_pct": 39.1,
+      "consistency": "1/8 pairs in top 3",
+      "significance": "14/16 tests",
+      "natural_evidence": "indirect: distant, small heads in ShanghaiTech A / UCF_CC_50 (same cause as W1)",
+      "root_cause": "Same mechanism as W1: shrinking the image shrinks the heads below the scale the model learned.",
+      "recommended_fixes": [
+        "multi-scale training (scale jitter 0.5-1.5)"
+      ]
+    }
+  ],
+  "condition_ranking": [
+    {
+      "kind": "noise",
+      "mean_rank": 1.4,
+      "times_in_top3": 8,
+      "moderate_extra_missed": 62.0,
+      "worst_extra_missed": 93.3,
+      "worst_MAE_change_median": 141.2,
+      "combos": 8
+    },
+    {
+      "kind": "lowres",
+      "mean_rank": 2.4,
+      "times_in_top3": 7,
+      "moderate_extra_missed": 48.4,
+      "worst_extra_missed": 83.6,
+      "worst_MAE_change_median": 130.8,
+      "combos": 8
+    },
+    {
+      "kind": "jpeg",
+      "mean_rank": 2.9,
+      "times_in_top3": 5,
+      "moderate_extra_missed": 37.9,
+      "worst_extra_missed": 81.3,
+      "worst_MAE_change_median": 128.5,
+      "combos": 8
+    },
+    {
+      "kind": "blur",
+      "mean_rank": 3.6,
+      "times_in_top3": 3,
+      "moderate_extra_missed": 46.8,
+      "worst_extra_missed": 80.7,
+      "worst_MAE_change_median": 116.7,
+      "combos": 8
+    },
+    {
+      "kind": "occlusion",
+      "mean_rank": 5.5,
+      "times_in_top3": 0,
+      "moderate_extra_missed": 31.7,
+      "worst_extra_missed": 48.9,
+      "worst_MAE_change_median": 63.0,
+      "combos": 8
+    },
+    {
+      "kind": "scale",
+      "mean_rank": 5.9,
+      "times_in_top3": 1,
+      "moderate_extra_missed": 14.2,
+      "worst_extra_missed": 39.1,
+      "worst_MAE_change_median": 43.3,
+      "combos": 8
+    },
+    {
+      "kind": "brightness",
+      "mean_rank": 6.2,
+      "times_in_top3": 0,
+      "moderate_extra_missed": 16.6,
+      "worst_extra_missed": 40.5,
+      "worst_MAE_change_median": 40.0,
+      "combos": 8
+    }
+  ],
+  "evaluation_protocol": {
+    "test_sets": "full test sets of SHA, SHB, UCF_CC_50, Beijing-BRT (unchanged, verify md5 in test_set_hashes.csv)",
+    "subsets": "results/challenging_subsets.csv",
+    "stress": "same corruptions and seeds as Failure_Analysis (common.apply_stress, seed=1000+image index)",
+    "preservation": "re-run the original benchmarks (Mall, FDST, UCSD, Venice) to check nothing was lost",
+    "baseline_targets": "results/baseline_targets.csv"
+  }
+}

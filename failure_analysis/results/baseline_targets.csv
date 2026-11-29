@@ -1,0 +1,99 @@
+dataset,checkpoint,test_set,n,MAE,RMSE,pred_over_gt
+BRT,fdst,full (clean),560.0,3.066,5.404,0.817
+BRT,fdst,brt_evening,107.0,2.442,3.739,0.847
+BRT,fdst,dense_third,187.0,6.564,9.019,0.727
+BRT,fdst,sparse_third,187.0,0.845,1.05,1.09
+BRT,fdst,worst_decile,56.0,4.161,6.905,0.781
+BRT,vscrowd,full (clean),560.0,2.335,3.623,0.962
+BRT,vscrowd,brt_evening,107.0,1.484,2.198,0.974
+BRT,vscrowd,dense_third,187.0,3.92,5.501,0.909
+BRT,vscrowd,sparse_third,187.0,1.052,1.448,1.106
+BRT,vscrowd,worst_decile,56.0,5.493,6.896,0.927
+SHA,fdst,full (clean),182.0,259.141,374.605,0.403
+SHA,fdst,dense_third,61.0,520.68,612.367,0.36
+SHA,fdst,sparse_third,61.0,82.307,95.284,0.505
+SHA,fdst,worst_decile,18.0,550.273,654.619,0.147
+SHA,vscrowd,full (clean),182.0,243.77,384.913,0.44
+SHA,vscrowd,dense_third,61.0,518.871,636.28,0.364
+SHA,vscrowd,sparse_third,61.0,64.262,82.563,0.624
+SHA,vscrowd,worst_decile,18.0,593.275,708.439,0.08
+SHB,fdst,full (clean),316.0,38.591,62.816,0.69
+SHB,fdst,dense_third,106.0,86.527,105.241,0.624
+SHB,fdst,sparse_third,105.0,6.919,8.436,0.853
+SHB,fdst,worst_decile,32.0,141.603,162.853,0.513
+SHB,vscrowd,full (clean),316.0,30.326,55.968,0.756
+SHB,vscrowd,dense_third,106.0,70.958,94.788,0.691
+SHB,vscrowd,sparse_third,105.0,5.169,6.471,0.886
+SHB,vscrowd,worst_decile,32.0,134.581,155.953,0.537
+UCFCC50,fdst,full (clean),50.0,1203.981,1522.176,0.059
+UCFCC50,fdst,dense_third,17.0,2285.992,2393.246,0.041
+UCFCC50,fdst,sparse_third,17.0,348.157,386.858,0.153
+UCFCC50,fdst,worst_decile,5.0,1718.018,1878.18,0.009
+UCFCC50,vscrowd,full (clean),50.0,1092.833,1444.202,0.146
+UCFCC50,vscrowd,dense_third,17.0,2164.72,2311.097,0.092
+UCFCC50,vscrowd,sparse_third,17.0,292.602,332.884,0.288
+UCFCC50,vscrowd,worst_decile,5.0,1725.699,1888.503,0.005
+SHB,vscrowd,stress: brightness 0.3,,31.744,,0.745
+SHB,vscrowd,stress: noise 25.0,,56.93,,0.541
+SHB,vscrowd,stress: blur 11.0,,60.269,,0.514
+SHB,vscrowd,stress: lowres 4.0,,60.51,,0.512
+SHB,vscrowd,stress: jpeg 15.0,,45.739,,0.632
+SHB,vscrowd,stress: occlusion 0.25,,53.366,,0.57
+SHB,vscrowd,stress: scale 0.75,,38.095,,0.694
+SHB,fdst,stress: brightness 0.3,,52.74,,0.575
+SHB,fdst,stress: noise 25.0,,98.83,,0.203
+SHB,fdst,stress: blur 11.0,,68.165,,0.451
+SHB,fdst,stress: lowres 4.0,,73.105,,0.411
+SHB,fdst,stress: jpeg 15.0,,63.413,,0.489
+SHB,fdst,stress: occlusion 0.25,,59.077,,0.524
+SHB,fdst,stress: scale 0.75,,43.832,,0.647
+SHA,vscrowd,stress: brightness 0.3,,273.196,,0.373
+SHA,vscrowd,stress: noise 25.0,,312.987,,0.279
+SHA,vscrowd,stress: blur 11.0,,312.366,,0.28
+SHA,vscrowd,stress: lowres 4.0,,309.852,,0.286
+SHA,vscrowd,stress: jpeg 15.0,,307.046,,0.292
+SHA,vscrowd,stress: occlusion 0.25,,306.883,,0.293
+SHA,vscrowd,stress: scale 0.75,,290.43,,0.332
+SHA,fdst,stress: brightness 0.3,,314.32,,0.276
+SHA,fdst,stress: noise 25.0,,382.41,,0.119
+SHA,fdst,stress: blur 11.0,,367.613,,0.153
+SHA,fdst,stress: lowres 4.0,,380.717,,0.123
+SHA,fdst,stress: jpeg 15.0,,341.549,,0.213
+SHA,fdst,stress: occlusion 0.25,,321.833,,0.258
+SHA,fdst,stress: scale 0.75,,275.107,,0.366
+UCFCC50,vscrowd,stress: brightness 0.3,,1125.399,,0.12
+UCFCC50,vscrowd,stress: noise 25.0,,1227.482,,0.041
+UCFCC50,vscrowd,stress: blur 11.0,,1187.004,,0.072
+UCFCC50,vscrowd,stress: lowres 4.0,,1161.168,,0.092
+UCFCC50,vscrowd,stress: jpeg 15.0,,1149.574,,0.102
+UCFCC50,vscrowd,stress: occlusion 0.25,,1155.245,,0.097
+UCFCC50,vscrowd,stress: scale 0.75,,1190.352,,0.07
+UCFCC50,fdst,stress: brightness 0.3,,1231.804,,0.037
+UCFCC50,fdst,stress: noise 25.0,,1271.097,,0.007
+UCFCC50,fdst,stress: blur 11.0,,1271.154,,0.007
+UCFCC50,fdst,stress: lowres 4.0,,1274.319,,0.004
+UCFCC50,fdst,stress: jpeg 15.0,,1255.311,,0.019
+UCFCC50,fdst,stress: occlusion 0.25,,1230.112,,0.039
+UCFCC50,fdst,stress: scale 0.75,,1210.675,,0.054
+BRT,vscrowd,stress: brightness 0.3,,2.522,,0.981
+BRT,vscrowd,stress: noise 25.0,,7.214,,0.449
+BRT,vscrowd,stress: blur 11.0,,4.551,,0.671
+BRT,vscrowd,stress: lowres 4.0,,4.759,,0.653
+BRT,vscrowd,stress: jpeg 15.0,,4.786,,0.655
+BRT,vscrowd,stress: occlusion 0.25,,4.985,,0.636
+BRT,vscrowd,stress: scale 0.75,,2.396,,0.946
+BRT,fdst,stress: brightness 0.3,,4.281,,0.694
+BRT,fdst,stress: noise 25.0,,10.563,,0.192
+BRT,fdst,stress: blur 11.0,,6.863,,0.484
+BRT,fdst,stress: lowres 4.0,,7.57,,0.426
+BRT,fdst,stress: jpeg 15.0,,7.488,,0.432
+BRT,fdst,stress: occlusion 0.25,,6.159,,0.535
+BRT,fdst,stress: scale 0.75,,3.166,,0.79
+SHB,vscrowd,stress: scale 0.5,,53.655,,0.568
+SHB,fdst,stress: scale 0.5,,56.576,,0.544
+SHA,vscrowd,stress: scale 0.5,,349.833,,0.194
+SHA,fdst,stress: scale 0.5,,322.495,,0.257
+UCFCC50,vscrowd,stress: scale 0.5,,1249.936,,0.023
+UCFCC50,fdst,stress: scale 0.5,,1243.165,,0.028
+BRT,vscrowd,stress: scale 0.5,,3.531,,0.769
+BRT,fdst,stress: scale 0.5,,4.405,,0.668

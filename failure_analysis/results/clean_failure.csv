@@ -1,0 +1,5 @@
+,mean people,best checkpoint,best MAE,best MAE % of mean,vscrowd MAE,vscrowd MAE % of mean,vscrowd pred/true,vscrowd corr
+Beijing-BRT,13.06,vscrowd,2.33,17.84,2.33,17.84,0.96,0.93
+ShanghaiTech B,124.08,vscrowd,30.33,24.44,30.33,24.44,0.76,0.93
+ShanghaiTech A,433.9,vscrowd,243.77,56.18,243.77,56.18,0.44,0.55
+UCF_CC_50,1279.48,ucsd,978.0,76.44,1092.83,85.41,0.15,0.14

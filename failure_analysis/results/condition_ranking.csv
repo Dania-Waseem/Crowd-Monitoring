@@ -1,0 +1,8 @@
+kind,mean_rank,times_in_top3,moderate_extra_missed,worst_extra_missed,worst_MAE_change_median,combos
+noise,1.4,8,62.0,93.3,141.2,8
+lowres,2.4,7,48.4,83.6,130.8,8
+jpeg,2.9,5,37.9,81.3,128.5,8
+blur,3.6,3,46.8,80.7,116.7,8
+occlusion,5.5,0,31.7,48.9,63.0,8
+scale,5.9,1,14.2,39.1,43.3,8
+brightness,6.2,0,16.6,40.5,40.0,8

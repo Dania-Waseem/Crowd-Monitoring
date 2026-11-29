@@ -1,0 +1,6 @@
+dataset,n,spearman_ratio_vs_count,p_value,loglog_slope,slope 95% CI
+Beijing-BRT,560,-0.35,0.0,0.882,
+ShanghaiTech B,316,-0.617,0.0,0.852,
+ShanghaiTech A,182,-0.408,0.0,0.559,
+UCF_CC_50,50,-0.332,0.018,0.491,
+all four,1108,-0.701,0.0,0.729,"[0.69, 0.76]"

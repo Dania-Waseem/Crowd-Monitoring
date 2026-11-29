@@ -1,0 +1,6 @@
+weakness,"people missed, moderate (%)","people missed, strongest (%)",consistent,significant,natural,priority,tier
+W1 dense crowds / small heads,52.4,95.9,8/8 pairs: dense third worse by > 5 points,Spearman p < 0.05 in 4/4 datasets,measured: ShanghaiTech A and UCF_CC_50 fail on clean images; error grows with count in every dataset,1,primary
+"W2 loss of fine detail (noise, blur, low resolution, compression)",48.8,84.7,8/8 pairs in top 3,91/96 tests,partial: natural sharpness only weakly related to error (|rho| <= 0.16),2,primary
+W3 occlusion,31.7,48.9,0/8 pairs in top 3,24/24 tests,indirect: dense scenes are heavily self-occluded (overlaps W1),3,secondary
+W4 low illumination,16.6,40.5,0/8 pairs in top 3,22/24 tests,not observed: real evening footage on Beijing-BRT is not worse; only severe darkening (x0.15) hurts,4,minor
+W5 zoomed-out view (smaller scale),14.2,39.1,1/8 pairs in top 3,14/16 tests,"indirect: distant, small heads in ShanghaiTech A / UCF_CC_50 (same cause as W1)",5,minor

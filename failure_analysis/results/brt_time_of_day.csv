@@ -1,0 +1,7 @@
+checkpoint,period,n,MAE,bias_pct
+fdst,morning (9-11),175.0,3.19,-18.8
+fdst,afternoon (12-16),278.0,3.23,-18.92
+fdst,evening (17-21),107.0,2.44,-15.26
+vscrowd,morning (9-11),175.0,2.47,-1.38
+vscrowd,afternoon (12-16),278.0,2.58,-5.64
+vscrowd,evening (17-21),107.0,1.48,-2.61
