@@ -1,0 +1,10 @@
+# model weights and raw or converted data stay out of git
+*.tar
+*.pth
+*.zip
+*.rar
+converted/
+raw/
+Dataset/
+__pycache__/
+.ipynb_checkpoints/
