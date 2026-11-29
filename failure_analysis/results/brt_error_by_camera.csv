@@ -1,0 +1,5 @@
+checkpoint,camera,n,MAE,bias_pct
+fdst,1.0,385,3.44,-9.08
+fdst,2.0,175,2.25,-1.77
+vscrowd,1.0,385,2.59,-0.0
+vscrowd,2.0,175,1.76,7.29

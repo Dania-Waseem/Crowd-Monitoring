@@ -1,0 +1,8 @@
+condition,levels,how it is applied,real-world situation
+brightness,"[0.5, 0.3, 0.15]",multiply pixel values by the level,"dusk, night, backlit or under-exposed cameras"
+noise,"[10, 25, 50]","add Gaussian noise, level = sigma","cheap sensors, low light, high ISO"
+blur,"[5, 11, 21]","Gaussian blur, level = kernel size","defocus, motion blur, dirty lens"
+lowres,"[2, 4, 8]","downscale then upscale, level = factor",low-resolution or distant cameras
+jpeg,"[30, 15, 5]","JPEG re-compression, level = quality",streaming and heavily compressed video
+occlusion,"[0.1, 0.25, 0.4]",grey rectangles covering a fraction of the image,"poles, vehicles, banners, overlapping people"
+scale,"[0.5, 0.75, 1.5]",resize the whole image by the level,different camera distance or zoom

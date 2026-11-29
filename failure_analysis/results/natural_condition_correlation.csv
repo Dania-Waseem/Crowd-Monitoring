@@ -1,0 +1,5 @@
+dataset,brightness,contrast,sharpness
+BRT,-0.0,0.01,-0.11
+SHA,0.05,0.04,-0.12
+SHB,-0.0,0.04,0.16
+UCFCC50,0.31,0.01,0.11
