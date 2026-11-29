@@ -43,7 +43,26 @@ Sources, sizes, preprocessing, edge cases and ethics: see `dataset_notes.md`.
 - `figures/`: all charts and diagrams used in the report.
 
 ## Key findings
-_To be filled in after the analysis (step 5): the conditions that cause the greatest degradation, with the supporting table and figure for each._
+
+Reference checkpoint: `vscrowd` (lowest MAE on 3 of 4 new datasets).
+
+| Priority | Tier | Weakness | People missed (moderate / strongest) | Evidence in natural images |
+|---|---|---|---|---|
+| 1 | primary | W1 dense crowds / small heads | 52% / 96% | measured: ShanghaiTech A and UCF_CC_50 fail on clean images; error grows with count in every dataset |
+| 2 | primary | W2 loss of fine detail (noise, blur, low resolution, compression) | 49% / 85% | partial: natural sharpness only weakly related to error (|rho| <= 0.16) |
+| 3 | secondary | W3 occlusion | 32% / 49% | indirect: dense scenes are heavily self-occluded (overlaps W1) |
+| 4 | minor | W4 low illumination | 17% / 41% | not observed: real evening footage on Beijing-BRT is not worse; only severe darkening (x0.15) hurts |
+| 5 | minor | W5 zoomed-out view (smaller scale) | 14% / 39% | indirect: distant, small heads in ShanghaiTech A / UCF_CC_50 (same cause as W1) |
+
+- **Clean images already fail on dense crowds.** `vscrowd` MAE is 56% of the mean count on ShanghaiTech A and 85% on UCF_CC_50, against 18% on Beijing-BRT. 22 of 24 dataset x checkpoint pairs undercount. Log-log slope of predicted vs true count: 0.73.
+- **Condition ranking** (mean over 8 dataset x checkpoint pairs, worst first): noise, lowres, jpeg, blur, occlusion, scale, brightness.
+- The detail-loss conditions (noise, blur, low resolution, JPEG) remove the same people image by image (mean correlation 0.72), so they are one weakness with one fix.
+- Shrinking images x0.5 hurts in 8 of 8 pairs; enlarging x1.5 helps in 6 of 6 pairs on the dense sets but hurts on sparse Beijing-BRT: the model works within a narrow head-size range and dense crowds have heads below it.
+- Real low light is not a failure case: Beijing-BRT evening frames are not worse; only severe synthetic darkening (x0.15) hurts.
+- MAE change understates damage on UCF_CC_50 (floor effect); the "extra people missed" measure corrects this.
+- Annotation errors are below 1% of points and cannot explain the undercount.
+
+Tables, figures and hand-off file: `results/weakness_scorecard.csv`, `figures/weakness_scorecard.png`, `results/weakness_handoff.json`.
 
 ## Notes on the released baseline code
 - The released `Model_Test` cannot run without a GPU (its CPU branch assigns the return value of `load_state_dict` to the model).
