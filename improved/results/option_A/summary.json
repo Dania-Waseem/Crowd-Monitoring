@@ -1,0 +1,15 @@
+{
+ "option": "A",
+ "alpha": 0.0,
+ "best": {
+  "score": 0.44737677872478954,
+  "epoch": 75,
+  "val_clean_nMAE": 0.4207501518584466,
+  "val_stress_nMAE": 0.4740034055911324,
+  "val_MAE_BRT": 5.41018710947699,
+  "val_MAE_SHA": 89.6701821009318,
+  "val_MAE_SHB": 15.250556111335754
+ },
+ "epochs_done": 100,
+ "hours": 2.25
+}
