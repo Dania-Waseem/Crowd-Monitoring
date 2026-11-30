@@ -129,6 +129,9 @@ def main(argv=None):
     t_start = time.time()
     torch.manual_seed(a.seed); np.random.seed(a.seed)
     dev = M.default_device()
+    if dev == 'cpu' and not a.dry_run:
+        raise SystemExit('PyTorch sees no GPU, refusing to train on CPU. Run "!nvidia-smi"; if it fails, '
+                         'Runtime > Disconnect and delete runtime, select a GPU, then Run all.')
 
     cfg = pairs.PairConfig(**{k: (tuple(getattr(a, k)) if isinstance(v, tuple) else getattr(a, k))
                               for k, v in pairs.PairConfig().to_dict().items()})
@@ -235,7 +238,8 @@ def main(argv=None):
         print(f'gate: upscale x{gate.factor} when predicted density > {gate.tau:.3f} per 10k px', flush=True)
     with open(os.path.join(a.out, 'summary.json'), 'w') as f:
         json.dump(dict(option=a.option, alpha=alpha, best=best, epochs_done=len([r for r in history if r['epoch'] >= 0]),
-                       hours=round((time.time() - t_start) / 3600, 2)), f, indent=1, default=float)
+                       train_hours=round(sum(r.get('epoch_time_s') or 0 for r in history) / 3600, 2),
+                       session_hours=round((time.time() - t_start) / 3600, 2)), f, indent=1, default=float)
     print(f'done: best score {best["score"]:.4f} at epoch {None if best["epoch"] is None else best["epoch"] + 1}', flush=True)
 
 
