@@ -101,6 +101,7 @@ def holm(p):
 def paired_tests(df, keys, ref='baseline'):
     """Wilcoxon signed-rank on per-image |error|: is the variant's error lower than the baseline's?"""
     rows = []
+    df = df.drop_duplicates(keys + ['idx', 'model'], keep='last')
     base = df[df.model == ref].set_index(keys + ['idx'])
     for (vals), g in df[df.model != ref].groupby(keys + ['model'], sort=False):
         b = base.loc[[tuple(list(vals[:-1]) + [i]) for i in g.idx]]
@@ -216,25 +217,33 @@ def main(argv=None):
         kinds = set(a.stress_kinds.split(','))
         chunk_dir = os.path.join(a.out, 'stress_chunks'); os.makedirs(chunk_dir, exist_ok=True)
         vnames = [v.name for v in variants]
+        files = []
         for d, sp in tests.items():
             for kind, level in PLAN:
                 if kind != 'clean' and kind not in kinds:
                     continue
                 f = os.path.join(chunk_dir, f'{d}_{kind}_{level:g}.csv')
-                if os.path.exists(f) and set(pd.read_csv(f, usecols=['model']).model) >= set(vnames):
+                files.append(f)
+                old = pd.read_csv(f) if os.path.exists(f) else pd.DataFrame(columns=['model'])
+                todo = [v for v in variants if v.name not in set(old.model)]   # only the models not computed yet
+                if not todo:
                     continue
                 t0 = time.time()
                 imgs, gts = [], []
                 for i in range(len(sp)):
                     im, pts = sp.get(i)
                     imgs.append(stressed_image(im, pts, kind, level, i)); gts.append(len(pts))
-                res = run_images(variants, imgs, gts)
-                pd.DataFrame([dict(dataset=d, kind=kind, level=level, idx=i, true=float(gts[i]), model=v, pred=float(p[i]), upscaled=bool(u[i]))
-                              for v, (p, u) in res.items() for i in range(len(imgs))]).to_csv(f, index=False)
+                res = run_images(todo, imgs, gts)
+                new = pd.DataFrame([dict(dataset=d, kind=kind, level=level, idx=i, true=float(gts[i]), model=v, pred=float(p[i]), upscaled=bool(u[i]))
+                                    for v, (p, u) in res.items() for i in range(len(imgs))])
+                (pd.concat([old, new], ignore_index=True) if len(old) else new).to_csv(f + '.tmp', index=False)
+                os.replace(f + '.tmp', f)
                 print(f'stress {d} {kind} {level:g}: {time.time() - t0:.0f} s | ' +
                       ' | '.join(f'{v} {np.abs(p - np.array(gts)).mean():.2f}' for v, (p, _) in res.items()), flush=True)
-        stress_pi = pd.concat([pd.read_csv(os.path.join(chunk_dir, f)) for f in sorted(os.listdir(chunk_dir))], ignore_index=True)
+        # read only the expected chunk files (Drive can leave copies such as "x (1).csv" after a disconnect)
+        stress_pi = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
         stress_pi = stress_pi[stress_pi.dataset.isin(names) & stress_pi.model.isin(vnames)]
+        stress_pi = stress_pi.drop_duplicates(['dataset', 'kind', 'level', 'idx', 'model'], keep='last')
         stress_pi.to_csv(os.path.join(a.out, 'stress_per_image.csv'), index=False)
         stress_sum = summarize(stress_pi, ['dataset', 'model', 'kind', 'level'])
         clean_ref = stress_sum[stress_sum.kind == 'clean'].set_index(['dataset', 'model'])
