@@ -1,5 +1,11 @@
 # Training results (step 7)
 
+> **Superseded: first training run, affected by missing labels.** 430 of the 720 Beijing-BRT train/val images (344 train,
+> 86 val) have no annotations in the converted data and were treated as containing 0 people. Both models therefore learned
+> to undercount on Beijing-BRT, and the Beijing-BRT validation numbers below are not valid evidence of improvement (always
+> predicting 0 gives a validation MAE of 5.5). The combined scores and the selected epochs are affected too. `srplus.data`
+> now skips images without labels; the models are retrained into `option_A_v2` / `option_B_v2`. Test sets are not affected.
+
 Files copied from the Colab run folders (`MyDrive/SR_improved/option_A|option_B`). The trained weights (`best.pth`,
 about 80 MB each) stay on Drive and are not stored in git.
 
@@ -14,7 +20,7 @@ about 80 MB each) stay on Drive and are not stored in git.
 | val MAE Beijing-BRT | 8.7 | **5.4** | 5.8 |
 | TTA gate τ (density per 10k px), factor | – | 0.590, ×1.5 | 3.277, ×1.5 |
 
-Both runs: 100 epochs on a Tesla T4, about 80 s per epoch (about 2.25 h).
+Both runs: 100 epochs. Option A took about 80 s of training per epoch on a Tesla T4 (about 2.2 h, plus validation).
 
 Notes:
 * `summary.json` stores the best epoch 0-based (A: 75 = epoch 76 in the log).
