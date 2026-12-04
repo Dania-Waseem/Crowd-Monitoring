@@ -54,6 +54,18 @@ class Split:
         if not self.items:
             raise FileNotFoundError(f'no images for {dataset}/{split} under {root}')
         self.counts = np.array([len(load_points(p)) for _, p in self.items])
+        self.n_unlabelled = 0
+        if split != 'test':
+            # Beijing-BRT: 430 of the 720 train/val images have no annotation file in the shared copy and were exported
+            # with 0 people although people are visible. Training on them teaches the model to ignore people.
+            keep = self.counts > 0
+            self.n_unlabelled = int((~keep).sum())
+            self.items = [x for x, k in zip(self.items, keep) if k]
+            self.counts = self.counts[keep]
+            if not self.items:
+                raise ValueError(f'{dataset}/{split}: no image has labels')
+            if self.n_unlabelled:
+                print(f'{dataset}/{split}: skipped {self.n_unlabelled} images without labels, {len(self.items)} used', flush=True)
         self.names = [os.path.basename(i)[:-4] for i, _ in self.items]
 
     def __len__(self):
