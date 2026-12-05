@@ -1,5 +1,7 @@
 # Training results (step 7)
 
+**Final results: see [`evaluation_v2/`](evaluation_v2/README.md)** (Option A v2, retrained after the label fix).
+
 > **Superseded: first training run, affected by missing labels.** 430 of the 720 Beijing-BRT train/val images (344 train,
 > 86 val) have no annotations in the converted data and were treated as containing 0 people. Both models therefore learned
 > to undercount on Beijing-BRT, and the Beijing-BRT validation numbers below are not valid evidence of improvement (always
