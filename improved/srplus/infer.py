@@ -1,4 +1,4 @@
-"""Single-image inference and side-by-side comparison (for the demo, step 10).
+"""Single-image inference and side-by-side comparison (for the demo).
 
     python -m srplus.infer --image img.jpg [--points gt.npy] --model baseline=<vscrowd.tar> --model B=<best.pth> \
         [--stress noise 25] --out compare.png

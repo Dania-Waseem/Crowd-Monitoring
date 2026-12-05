@@ -1,4 +1,4 @@
-"""Comparative evaluation, baseline vs improved (step 8).
+"""Comparative evaluation, baseline vs improved.
 
     python -m srplus.evaluate --data_root <converted> --out <dir> \
         --model baseline=<vscrowd.tar> --model A=<runA>/best.pth --model B=<runB>/best.pth

@@ -1,4 +1,4 @@
-# Improved system (steps 6–8)
+# Improved system
 
 The improved system keeps the baseline paper's model and training method (SR, Shu & Chan, CVPR 2026) and adapts it
 to the weaknesses found in [`../failure_analysis/`](../failure_analysis/) (`results/weakness_handoff.json`):
@@ -64,13 +64,13 @@ quality. They cannot make individual people walk in different directions as real
 | `srplus/regstats.py` | ε\* and Λ from pseudo pairs; builds the authors' loss (`V_Chf_L2`, `V_Chf_reg`, `V_reg_comp`) |
 | `srplus/train.py` | fine-tuning (Option A / B), resumable, validation-based selection, gate calibration |
 | `srplus/check_pairs.py` | pseudo-pair quality checks (label accuracy, counts, overlay, motion realism) |
-| `srplus/evaluate.py` | step 8 on the new datasets: test sets, subsets, stress copies, significance, before/after scorecard |
-| `srplus/preserve.py` | step 8 on the paper's benchmarks (Mall, FDST, UCSD, Venice) via the authors' evaluation path |
+| `srplus/evaluate.py` | evaluation on the new datasets: test sets, subsets, stress copies, significance, before/after scorecard |
+| `srplus/preserve.py` | preservation check on the paper's benchmarks (Mall, FDST, UCSD, Venice) via the authors' evaluation path |
 | `srplus/figures.py` | comparison figures and the qualitative before/after gallery |
 | `srplus/infer.py` | single-image side-by-side comparison for the demo |
 | `notebooks/Option_A_ChfL_finetune.ipynb` | Colab: train Option A |
 | `notebooks/Option_B_SR_pseudo_pairs.ipynb` | Colab: check pairs, train Option B |
-| `notebooks/Comparative_Evaluation.ipynb` | Colab: step 8 (all comparisons, preservation, figures) |
+| `notebooks/Comparative_Evaluation.ipynb` | Colab: comparative evaluation (all comparisons, preservation, figures) |
 
 The baseline code in `../baseline/SR/` is imported, not copied or modified: model, ChF loss, regulariser, density
 maps and `fit_lambda` are the authors' functions. The stress corruptions come from `../failure_analysis/common.py`.

@@ -1,4 +1,4 @@
-# Training results (step 7)
+# Training results (first run)
 
 **Final results: see [`evaluation_v2/`](evaluation_v2/README.md)** (Option A v2, retrained after the label fix).
 

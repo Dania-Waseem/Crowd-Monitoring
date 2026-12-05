@@ -1,4 +1,4 @@
-"""Fine-tune the SR network on the new datasets (step 7).
+"""Fine-tune the SR network on the new datasets.
 
     Option A:  python -m srplus.train --option A --data_root <converted> --init vscrowd.tar --out <dir>
     Option B:  python -m srplus.train --option B --data_root <converted> --init vscrowd.tar --out <dir>
