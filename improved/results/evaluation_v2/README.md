@@ -1,20 +1,20 @@
-# Comparative evaluation, final run (step 8)
+# Comparative evaluation, final run
 
 Model: **Option A v2** (ChfL fine-tuning of `vscrowd` with targeted augmentation, α = 0), retrained after
 the Beijing-BRT label fix (images without annotations are skipped). Baseline: the released `vscrowd`
 checkpoint, unchanged. `Comparative_Evaluation_run.ipynb` is the executed notebook with all outputs;
-`figures/` holds the figures it produced. Stress tests (`RUN_STRESS`) and Option B v2 were not run.
+`figures/` holds the figures it produced. The evaluated weights are in `../../weights/option_A_v2_best.pth`. Stress tests (`RUN_STRESS`) and Option B v2 were not run.
 
 ## Training (Option A v2)
 
-40 epochs on a Tesla T4 (0.64 h of training). Best validation score 0.171 at epoch 36
+40 epochs on a Tesla T4 (about one hour). Best validation score 0.174 at epoch 36
 (vscrowd at the start: 0.446).
 
 | validation MAE | vscrowd | Option A v2 |
 |---|---|---|
-| Beijing-BRT | – | 2.14 |
-| ShanghaiTech A | 370 | 74.9 |
-| ShanghaiTech B | 32 | 17.9 |
+| Beijing-BRT | – | 2.23 |
+| ShanghaiTech A | 370 | 76.1 |
+| ShanghaiTech B | 32 | 17.6 |
 
 ## Test sets (MAE, lower is better)
 
